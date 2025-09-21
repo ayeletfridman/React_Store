@@ -5,11 +5,8 @@ export default function StoreItems() {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    const data = getProducts();
-    setItems(data);
+    getProducts().then((data) => setItems(data));
   }, []);
-
-  console.log("StoreItems state:", items);
 
   return null;
 }
